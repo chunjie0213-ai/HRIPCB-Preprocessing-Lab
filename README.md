@@ -1,3 +1,12 @@
+<!-- PORTFOLIO-HEADER:START -->
+> **Team Project Mirror & Contribution Overview**
+> This repository is an automatically synced mirror of the team repository [`TanZhengYang0912/HRIPCB-Preprocessing-Lab`](https://github.com/TanZhengYang0912/HRIPCB-Preprocessing-Lab), preserving the full original commit history from all contributors (`Tan Chun Jie`, `TanZhengYang0912`, `chihao0127`, `Joskethegreat`).
+>
+> **My Role (Tan Chun Jie):** Assigned Preprocessing Module (`member1`) & Streamlit Prototype
+> - **Preprocessing Pipeline (`member1`):** Implemented Gaussian Filtering (denoising) and Brightness Preserving Bi-Histogram Equalization (BBHE) for contrast enhancement, benchmarked on the shared frozen YOLOv8s checkpoint using Precision, Recall, F1, mAP@50, and mAP@50:95.
+> - **Evaluation Dashboard & Deployment:** Built and stabilized the Streamlit inference prototype supporting image, ZIP, and video testing, module recommendation ranking by mAP@50:95, original-vs-preprocessed comparison views, memory reduction, and cloud dependency pinning.
+<!-- PORTFOLIO-HEADER:END -->
+
 # HRIPCB Preprocessing Lab
 
 A shared PCB defect-detection experiment and demonstration prototype. The project uses the HRIPCB dataset and YOLOv8s to compare image-preprocessing techniques across four assigned member modules with one fixed evaluation protocol, plus one additional module kept as an extra study.
@@ -312,5 +321,3 @@ The following are intentionally excluded from future Git commits:
 - New `*.pt` model weights
 - New graphs, previews, batch images, videos, PDFs, sweep variants and copied datasets under `runs/`
 - `.pytest_cache/`, virtual environments, temporary files and machine-specific artifacts
-
-The current cleanup was performed locally. No commit or push was executed.
