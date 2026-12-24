@@ -28,7 +28,6 @@ jobs:
         shell: bash
         env:
           UPSTREAM_URL: https://github.com/TanZhengYang0912/HRIPCB-Preprocessing-Lab.git
-          STRIP_LOCAL_CLEANUP_LINE: 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -47,7 +46,8 @@ jobs:
 
           # Preserve mirror-owned files so upstream workflows do not overwrite mirror sync config
           git rm -rf --ignore-unmatch .github/workflows
-          git checkout HEAD -- .github/workflows .github/PORTFOLIO_HEADER.md
+          # README.md here is this mirror's own summary; the team's README stays in the upstream repository
+          git checkout HEAD -- .github/workflows README.md
 
           # Resolve any remaining unmerged paths outside .github/ in favor of upstream
           while IFS= read -r path; do
@@ -58,31 +58,6 @@ jobs:
               git rm -f --ignore-unmatch "$path"
             fi
           done < <(git diff --name-only --diff-filter=U)
-
-          python3 - <<'PY'
-          import os, re
-
-          header_path = ".github/PORTFOLIO_HEADER.md"
-          readme_path = "README.md"
-          if os.path.exists(header_path) and os.path.exists(readme_path):
-              header = open(header_path, encoding="utf-8").read().strip()
-              readme = open(readme_path, encoding="utf-8").read()
-              readme = re.sub(
-                  r"<!-- PORTFOLIO-HEADER:START -->.*?<!-- PORTFOLIO-HEADER:END -->\s*",
-                  "",
-                  readme,
-                  flags=re.S,
-              )
-              if os.environ.get("STRIP_LOCAL_CLEANUP_LINE") == "true":
-                  readme = re.sub(
-                      r"\n*The current cleanup was performed locally\. No commit or push was executed\.\s*$",
-                      "\n",
-                      readme,
-                  )
-              merged = f"<!-- PORTFOLIO-HEADER:START -->\n{header}\n<!-- PORTFOLIO-HEADER:END -->\n\n{readme.lstrip()}"
-              with open(readme_path, "w", encoding="utf-8") as f:
-                  f.write(merged)
-          PY
 
           git add -A
           if git diff --cached --quiet; then
